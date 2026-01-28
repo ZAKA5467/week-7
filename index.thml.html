@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TamaGotchi</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<div class="game">
+    <h1>TamaGotchi</h1>
+
+    <!-- PET -->
+    <div class="pet-box">
+        <img id="pet" src="../foto/base.gif" alt="pet">
+    </div>
+
+    <!-- STATS -->
+    <div class="stats">
+        <div>Age: <span id="age">0</span></div>
+        <div>Stage: <span id="stage">Monkey Egg</span></div>
+    </div>
+
+    <!-- BARS -->
+    <div class="bar">
+        Hunger
+        <div class="bar-bg">
+            <div id="hunger" class="bar-fill"></div>
+        </div>
+    </div>
+
+    <div class="bar">
+        Energy
+        <div class="bar-bg">
+            <div id="energy" class="bar-fill"></div>
+        </div>
+    </div>
+
+    <!-- TALKING TOM STYLE BUTTONS -->
+    <div class="buttons">
+        <button class="btn-feed" onclick="feed()">🍌</button>
+        <button class="btn-sleep" onclick="sleep()">😴</button>
+        <button class="btn-talk" onclick="talk()">💬</button>
+        <button class="btn-reset" onclick="resetGame()">🔁</button>
+        <button class="btn-closet" id="openClosetBtn">👗</button>
+    </div>
+
+    <!-- CHAT -->
+    <div id="chat">
+        <div id="chatText">👋 Hi! I'm your monkey!</div>
+        <input type="text" id="chatInput" placeholder="Say something...">
+        <button onclick="talk()">Send</button>
+    </div>
+
+    <!-- STATUS -->
+    <h2 id="status"></h2>
+
+    <!-- OVERLAY / SKIN SELECTION -->
+    <div id="closetOverlay" class="closet-overlay">
+      <h3>Select Your Outfit</h3>
+      <div class="closet-outfits">
+        <img src="../fotos/batmanfit.gif" onclick="changeOutfit('outfit1')" alt="Outfit 1">
+        <img src="../fotos/flashfit.gif" onclick="changeOutfit('outfit2')" alt="Outfit 2">
+        <img src="../fotos/monkey.gif" onclick="changeOutfit('outfit3')" alt="Outfit 3">
+        <img src="../fotos/jokerfit.gif" onclick="changeOutfit('outfit4')" alt="Outfit 4">
+        <img src="../fotos/base.gif" onclick="changeOutfit('outfit5')" alt="Outfit 5">
+        <img src="../fotos/shenronfit.gif" onclick="changeOutfit('outfit6')" alt="Outfit 6">
+      </div>
+      <button onclick="closeCloset()">Close</button>
+    </div>
+</div>
+
+<!-- AUDIO -->
+<audio id="feedSound" src="../sounds/feed.mp3"></audio>
+<audio id="sleepSound" src="../sounds/sleep.mp3"></audio>
+<audio id="bgMusic" src="../sounds/background.mp3" loop></audio>
+
+<!-- SCRIPT -->
+<script src="script.js"></script>
+
+</body>
+</html>
